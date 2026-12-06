@@ -20,16 +20,16 @@ export type ExecuteSpecInput = z.infer<typeof ExecuteSpecInputSchema>;
 
 export const DryRunResponseSchema = z.object({
   mode: z.literal('dry_run'),
-  spec: z.unknown(),
-  dag: z.unknown(),
+  spec: z.unknown().optional(),
+  dag: z.unknown().optional(),
 });
 
 export type DryRunResponse = z.infer<typeof DryRunResponseSchema>;
 
 export const ExecutionResponseSchema = z.object({
   mode: z.literal('execute'),
-  execution: z.unknown(),
-  analysis: z.unknown().nullable(),
+  execution: z.unknown().optional(),
+  analysis: z.unknown().nullable().optional(),
 });
 
 export type ExecutionResponse = z.infer<typeof ExecutionResponseSchema>;
@@ -55,7 +55,7 @@ export type QueryTraceInput = z.infer<typeof QueryTraceInputSchema>;
 
 export const QueryTraceResponseSchema = z.object({
   runId: z.string(),
-  events: z.array(z.record(z.unknown())),
+  events: z.array(z.record(z.string(), z.unknown())),
   totalEvents: z.number(),
   truncated: z.boolean(),
   source: z.enum(['disk', 'not_found']),
