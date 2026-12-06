@@ -24,10 +24,16 @@
   "devDependencies": {
     "@types/node": "^22",
     "typescript": "^5.7.0",
-    "vitest": "^3.2.6"
+    "vite": "^7.3.7",
+    "vitest": "^4.1.11"
   },
   "dependencies": {
-    "zod": "^3.24.0"
+    "zod": "^4.6.6"
   },
-  "pnpm": { "overrides": { "esbuild": ">=0.28.1" } }
+  "pnpm": {
+    "overrides": {
+      "esbuild": ">=0.28.1",
+      "vite>postcss": "^8.5.23"
+    }
+  }
 }
